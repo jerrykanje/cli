@@ -341,7 +341,7 @@ export function FoodiesRoute() {
               disabled={!canAddStop}
               className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors flex-shrink-0 ${
                 canAddStop
-                  ? 'bg-green-500 hover:bg-green-600 text-white'
+                  ? 'bg-[#5B2EFF] hover:bg-[#4A24D9] text-white'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'
               }`}
               whileTap={{ scale: canAddStop ? 0.95 : 1 }}
@@ -355,7 +355,7 @@ export function FoodiesRoute() {
               <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"></div>
               <div className={`flex-1 relative flex items-center rounded-lg px-3 py-2 transition-all ${
                 activeLocationInput === 'current-location'
-                  ? 'bg-white border border-green-500 shadow-sm'
+                  ? 'bg-white border border-[#5B2EFF] shadow-sm'
                   : 'bg-gray-100 border border-transparent'
               }`}>
                 <input
@@ -412,10 +412,10 @@ export function FoodiesRoute() {
                 className="mt-2 relative"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-[#5B2EFF] rounded-full flex-shrink-0"></div>
                   <div className={`flex-1 relative flex items-center rounded-lg px-3 py-2 transition-all ${
                     activeLocationInput === stop.id
-                      ? 'bg-white border border-green-500 shadow-sm'
+                      ? 'bg-white border border-[#5B2EFF] shadow-sm'
                       : 'bg-gray-100 border border-transparent'
                   }`}>
                     <input
@@ -532,7 +532,7 @@ export function FoodiesRoute() {
           disabled={cart.length === 0}
           className={`w-full py-3 rounded-lg font-semibold text-sm transition-all flex items-center justify-center gap-2 ${
             cart.length > 0
-              ? 'bg-green-600 text-white hover:bg-green-700 shadow-lg'
+              ? 'bg-[#5B2EFF] text-white hover:bg-[#4A24D9] shadow-lg'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}
           whileTap={{ scale: cart.length > 0 ? 0.98 : 1 }}
@@ -662,7 +662,7 @@ export function FoodiesRoute() {
                       disabled={isDisabled}
                       className={`w-full p-4 rounded-2xl border-2 transition-all flex items-center space-x-4 ${
                         isSelected
-                          ? 'border-green-600 bg-green-50'
+                          ? 'border-[#5B2EFF] bg-[#F3EEFF]'
                           : isDisabled
                           ? 'border-gray-200 bg-gray-100 opacity-50 cursor-not-allowed'
                           : 'border-gray-200 bg-white hover:border-gray-300'
@@ -686,7 +686,7 @@ export function FoodiesRoute() {
 
                       {isSelected && (
                         <motion.div
-                          className="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0"
+                          className="w-6 h-6 bg-[#5B2EFF] rounded-full flex items-center justify-center flex-shrink-0"
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
                           transition={{ type: 'spring', damping: 12, stiffness: 200 }}
@@ -707,7 +707,7 @@ export function FoodiesRoute() {
               >
                 <motion.button
                   onClick={() => setShowStopModal(null)}
-                  className="w-full bg-green-600 text-white font-bold py-4 rounded-2xl hover:bg-green-700 transition-colors"
+                  className="w-full bg-[#5B2EFF] text-white font-bold py-4 rounded-2xl hover:bg-[#4A24D9] transition-colors"
                   whileTap={{ scale: 0.98 }}
                 >
                   OK

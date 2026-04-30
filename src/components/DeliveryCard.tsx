@@ -35,7 +35,7 @@ export function DeliveryCard({
       onClick={onSelect}
       className={`w-full p-4 rounded-2xl transition-all border-2 ${
         isSelected
-          ? 'bg-green-50 border-green-600'
+          ? 'bg-[#F3EEFF] border-[#5B2EFF]'
           : 'bg-white border-gray-200 hover:border-gray-300'
       }`}
       initial={{ opacity: 0, y: 20 }}

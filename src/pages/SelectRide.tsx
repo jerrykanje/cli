@@ -91,6 +91,8 @@ export const SelectRide: React.FC<SelectRideProps> = ({
   const { 
     serviceType = 'ride', 
     extraOption,
+    category,
+    kg,
     pickupCoords,
     destinationCoords,
     pickup: navPickup,
@@ -127,12 +129,24 @@ export const SelectRide: React.FC<SelectRideProps> = ({
         dropLng: destinationCoords?.lng ?? fallbackDrop.lng
       };
 
+      // Service type payloads based on navigation state
       if (serviceType === 'ride') {
         payload.serviceType = 'ride';
+      } else if (serviceType === 'courier') {
+        // Courier service for food, clothes, or package deliveries
+        payload.serviceType = 'courier';
+        payload.category = category || 'package'; // 'food', 'clothes', or 'package'
+        payload.kg = kg || extraOption || '0-5kg';
       } else if (serviceType === 'package') {
+        // Legacy package service - map to courier
         payload.serviceType = 'courier';
         payload.category = 'package';
-        payload.kg = extraOption || '0-5kg';
+        payload.kg = kg || extraOption || '0-5kg';
+      } else if (serviceType === 'delivery') {
+        // Delivery truck service for hardware/heavy items
+        payload.serviceType = 'delivery';
+        payload.category = category || 'hardware';
+        payload.kg = kg || extraOption || '0-5kg';
       } else if (serviceType === 'towing') {
         payload.serviceType = 'towing';
         payload.vehicleType = extraOption || 'SUV';
@@ -165,7 +179,7 @@ export const SelectRide: React.FC<SelectRideProps> = ({
     } finally {
       setIsLoading(false);
     }
-  }, [navPickup, pickup, navDestination, destination, navStops, stops, pickupCoords, destinationCoords, serviceType, extraOption]);
+  }, [navPickup, pickup, navDestination, destination, navStops, stops, pickupCoords, destinationCoords, serviceType, extraOption, category, kg]);
 
   // Ref to prevent duplicate fetches
   const hasFetchedRef = useRef(false);
@@ -589,11 +603,11 @@ export const SelectRide: React.FC<SelectRideProps> = ({
                     whileTap={{ scale: option.enabled ? 0.98 : 1 }}
                   >
                     <div className="flex items-center space-x-4">
-                      <div className={`w-12 h-12 flex items-center justify-center rounded-xl ${iconConfig.color}`}>
+                      <div className="w-16 h-16 flex items-center justify-center overflow-hidden">
                         <img 
                           src={iconConfig.image} 
                           alt={option.title}
-                          className="w-10 h-10 object-contain"
+                          className="w-14 h-14 object-contain drop-shadow-sm"
                         />
                       </div>
                       <div className="flex-1 text-left">

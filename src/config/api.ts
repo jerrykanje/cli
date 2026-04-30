@@ -66,9 +66,22 @@ export interface RidePayload {
   dropLng: number;
 }
 
-export interface PackagePayload {
+export interface CourierPayload {
   serviceType: 'courier';
-  category: 'package';
+  category: 'food' | 'clothes' | 'package';
+  kg: string;
+  pickup: string;
+  destination: string;
+  stops: string[];
+  pickupLat: number;
+  pickupLng: number;
+  dropLat: number;
+  dropLng: number;
+}
+
+export interface DeliveryPayload {
+  serviceType: 'delivery';
+  category: 'hardware';
   kg: string;
   pickup: string;
   destination: string;
@@ -103,4 +116,4 @@ export interface TruckPayload {
   dropLng: number;
 }
 
-export type ServicePayload = RidePayload | PackagePayload | TowingPayload | TruckPayload;
+export type ServicePayload = RidePayload | CourierPayload | DeliveryPayload | TowingPayload | TruckPayload;

@@ -11,6 +11,7 @@ export interface GlobalCartItem {
   name: string;
   image: string;
   price: number;
+  kg?: number; // Weight in kg from Firestore
 }
 
 interface GlobalCartContextType {
@@ -19,6 +20,8 @@ interface GlobalCartContextType {
   removeFromCart: (itemId: string) => void;
   clearCart: () => void;
   getCartCount: () => number;
+  getTotalKg: () => number;
+  getKgRange: () => string;
 }
 
 const GlobalCartContext = createContext<GlobalCartContextType | undefined>(undefined);
@@ -64,12 +67,32 @@ export const GlobalCartProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     return cart.length;
   }, [cart]);
 
+  // Calculate total weight from all cart items
+  const getTotalKg = useCallback(() => {
+    return cart.reduce((total, item) => total + (item.kg || 0), 0);
+  }, [cart]);
+
+  // Get the kg range string for API calls based on total weight
+  const getKgRange = useCallback(() => {
+    const totalKg = getTotalKg();
+    if (totalKg <= 5) return '0-5kg';
+    if (totalKg <= 10) return '5-10kg';
+    if (totalKg <= 20) return '10-20kg';
+    if (totalKg <= 50) return '20-50kg';
+    if (totalKg <= 100) return '50-100kg';
+    if (totalKg <= 500) return '100-500kg';
+    if (totalKg <= 1000) return '500-1000kg';
+    return '1000kg+';
+  }, [getTotalKg]);
+
   const value: GlobalCartContextType = {
     cart,
     addToCart,
     removeFromCart,
     clearCart,
-    getCartCount
+    getCartCount,
+    getTotalKg,
+    getKgRange
   };
 
   return (
